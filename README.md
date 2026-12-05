@@ -1,6 +1,20 @@
 <p align="center">
-  <img src=".github/assets/banner.png" alt="code-video-kit: 34 typed Remotion components for code and data videos" width="100%">
+  <img src="docs/assets/brand/banner.png" alt="code-video-kit: 34 typed Remotion components for code and data videos" width="100%">
 </p>
+
+<!-- vet-brand-kit:start -->
+<p align="center">
+  <img src="docs/assets/brand/logo.svg" alt="Code Video Kit logo" width="60" height="60">
+</p>
+
+<p align="center">
+  <a href="https://muhib-karim.github.io/code-video-kit/"><img src="docs/assets/brand/btn-site.svg" alt="Live Gallery"></a>
+  <a href="#usage"><img src="docs/assets/brand/btn-quickstart.svg" alt="Quickstart"></a>
+  <a href="#captions"><img src="docs/assets/brand/btn-components.svg" alt="Components"></a>
+  <a href="SECURITY.md"><img src="docs/assets/brand/btn-security.svg" alt="Security"></a>
+</p>
+<!-- vet-brand-kit:end -->
+
 
 <p align="center">
   <a href="https://github.com/muhib-karim/code-video-kit/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/muhib-karim/code-video-kit"></a>
@@ -33,6 +47,13 @@ Every component is a plain React component driven by the current frame. Each one
 - **Built for data.** Bar races, benchmark bars and line charts with a colour-vision-safe categorical palette, tabular numerals and direct labels.
 - **Composable.** Drop any component into a `<Sequence>`. Frames, transitions and the spotlight accept your own `children`.
 - **Tested logic.** Tokenizer, caption timing, bar-race interpolation, chart paths, diff parsing and the QR encoder are pure functions with unit tests. Every component is render-tested at several frames, and QR symbols are scanned back by an independent decoder.
+
+
+<!-- vet-poster:start -->
+<p align="center">
+  <img src="docs/assets/brand/poster.png" alt="Code Video Kit architecture overview" width="100%">
+</p>
+<!-- vet-poster:end -->
 
 ## What's inside
 
