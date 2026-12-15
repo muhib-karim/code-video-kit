@@ -255,6 +255,33 @@ The gallery workflow renders every composition on a GitHub-hosted runner (h264, 
 
 </details>
 
+## Rust/WASM acceleration (optional, 100%-parity TypeScript fallback)
+
+Compute-heavy pure helpers (`encodeQR`, `encodeQRSvgPath`, `tokenize`, `parseLineRanges`, Myers `diffLines`, `buildLinePath`, `scalePoints`, `ranksFor`, `racePositions`, `racePositionsBatch`) transparently dispatch to a fat-LTO Rust/WASM crate (`rust/cvk-wasm`) when compiled, and automatically fall back to an exact 100%-parity pure-TypeScript implementation whenever the WASM build is absent or disabled.
+
+```bash
+# Build the optional fat-LTO Rust/WASM accelerator (outputs to gitignored rust/cvk-wasm/pkg/)
+(cd rust/cvk-wasm && wasm-pack build --target nodejs --release --out-dir pkg)
+
+# Force the pure-TypeScript backend at runtime
+CVK_DISABLE_WASM=1 npm test
+
+# Run the reproducible parity + performance benchmark
+npm run build && node benchmarks/bench_rust_accel.mjs
+```
+
+Measured on Node v22.23.5 (Intel Xeon 2.20 GHz, 8 vCPUs) with bit-for-bit parity assertions on every kernel (`benchmarks/bench_rust_accel.mjs`):
+
+| Kernel | Pure TS (ms) | Rust/WASM (ms) | Speedup | Parity |
+|---|---:|---:|---:|:---:|
+| `encodeQR` (v3–v10, 4 payloads × 300) | 2081.63 | 407.13 | **5.11x** | PASS |
+| `encodeQRSvgPath` (v3–v10, 4 payloads × 300) | 2247.39 | 584.50 | **3.84x** | PASS |
+| `tokenize` (TS, 600 lines × 150) | 1223.48 | 238.55 | **5.13x** | PASS |
+| `parseLineRanges` (100k bitset × 80) | 1340.98 | 128.47 | **10.44x** | PASS |
+| `diffLines` Myers O(ND) (600 lines × 80) | 147.79 | 76.52 | **1.93x** | PASS |
+| `buildLinePath` (5,000 pts × 200) | 536.73 | 150.25 | **3.57x** | PASS |
+| `racePositionsBatch` (120 series × 180 frames × 15) | 309.08 | 42.20 | **7.32x** | PASS |
+
 ## Development
 
 ```bash
@@ -280,6 +307,8 @@ src/registry.ts   every component with composition settings
 src/Root.tsx      one <Composition> per registry entry
 tests/            vitest suites
 scripts/          render-all.mjs, emit-registry.mjs
+rust/cvk-wasm/    optional fat-LTO Rust/WASM kernels (transparently loaded by src/lib/wasmBridge.ts)
+benchmarks/       reproducible Rust/WASM vs pure-TS parity benchmark
 gallery/          static gallery (HTML, CSS, JS; no dependencies)
 ```
 

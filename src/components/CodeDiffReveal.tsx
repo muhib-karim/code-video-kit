@@ -68,7 +68,7 @@ export const CodeDiffReveal: React.FC<CodeDiffRevealProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = resolveTheme(theme, accent);
+  const p = React.useMemo(() => resolveTheme(theme, accent), [theme, accent]);
   const enter = spring({ frame, fps, config: { damping: 200 } });
 
   const lines = React.useMemo(() => parseUnifiedDiff(diff), [diff]);
@@ -79,19 +79,23 @@ export const CodeDiffReveal: React.FC<CodeDiffRevealProps> = ({
 
   const step = Math.max(1, framesPerLine);
   const holdRemoved = Math.max(step, 16);
-  const starts: number[] = [];
-  let changeIndex = 0;
-  for (const line of lines) {
-    if (line.type === 'context') {
-      starts.push(-1);
-    } else {
-      starts.push(CHANGE_START + changeIndex * step);
-      changeIndex += 1;
+  const { starts, added, removed } = React.useMemo(() => {
+    const s: number[] = [];
+    let changeIndex = 0;
+    let addCount = 0;
+    let removeCount = 0;
+    for (const line of lines) {
+      if (line.type === 'context') {
+        s.push(-1);
+      } else {
+        s.push(CHANGE_START + changeIndex * step);
+        changeIndex += 1;
+        if (line.type === 'add') addCount += 1;
+        else removeCount += 1;
+      }
     }
-  }
-
-  const added = lines.filter((l) => l.type === 'add').length;
-  const removed = lines.filter((l) => l.type === 'remove').length;
+    return { starts: s, added: addCount, removed: removeCount };
+  }, [lines, step]);
   const statsIn = easeOutCubic(progress(frame, CHANGE_START - 6, 12));
 
   const lineHeight = Math.round(fontSize * 1.6);

@@ -5,7 +5,11 @@
  * ECC, interleaving, zig-zag placement, mask selection by penalty score).
  */
 
+import { getWasm } from './wasmBridge';
+
 export type ErrorCorrectionLevel = 'L' | 'M' | 'Q' | 'H';
+
+const ECL_CODE: Record<ErrorCorrectionLevel, number> = { L: 0, M: 1, Q: 2, H: 3 };
 
 const MAX_VERSION = 10;
 
@@ -131,6 +135,28 @@ export interface QRCode {
  * at the requested error-correction level (213 bytes at "M").
  */
 export function encodeQR(text: string, ecl: ErrorCorrectionLevel = 'M'): QRCode {
+  const wasm = getWasm();
+  if (wasm) {
+    const raw = wasm.encode_qr_wasm(text, ECL_CODE[ecl]);
+    if (raw.length === 0) {
+      const len = utf8Bytes(text).length;
+      throw new Error(`QR: text too long (${len} bytes) for version ${MAX_VERSION}-${ecl}`);
+    }
+    const version = raw[0];
+    const size = raw[1];
+    const modules: boolean[][] = new Array(size);
+    let off = 2;
+    for (let y = 0; y < size; y++) {
+      const row = new Array<boolean>(size);
+      for (let x = 0; x < size; x++) row[x] = raw[off++] !== 0;
+      modules[y] = row;
+    }
+    return { version, size, modules };
+  }
+  return encodeQRPure(text, ecl);
+}
+
+function encodeQRPure(text: string, ecl: ErrorCorrectionLevel = 'M'): QRCode {
   const bytes = utf8Bytes(text);
   const ver = chooseVersion(bytes.length, ecl);
   if (ver < 0) throw new Error(`QR: text too long (${bytes.length} bytes) for version ${MAX_VERSION}-${ecl}`);
@@ -335,4 +361,30 @@ function penalty(m: boolean[][]): number {
   const k = Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1;
   result += Math.max(0, k) * 10;
   return result;
+}
+
+/**
+ * Encodes `text` directly to a compact SVG path (`M<x> <y>h1v1h-1z`) offset by `quiet` modules.
+ * Uses the zero-copy Rust/WASM SVG path builder when active, with 100%-parity pure-TS fallback.
+ */
+export function encodeQRSvgPath(text: string, ecl: ErrorCorrectionLevel = 'M', quiet = 4): string {
+  const wasm = getWasm();
+  if (wasm) {
+    const path = wasm.encode_qr_svg_path_wasm(text, ECL_CODE[ecl], Math.max(0, Math.floor(quiet)));
+    if (path.length === 0) {
+      const len = utf8Bytes(text).length;
+      throw new Error(`QR: text too long (${len} bytes) for version ${MAX_VERSION}-${ecl}`);
+    }
+    return path;
+  }
+  const { modules } = encodeQRPure(text, ecl);
+  const q = Math.max(0, Math.floor(quiet));
+  const parts: string[] = [];
+  for (let y = 0; y < modules.length; y++) {
+    const row = modules[y];
+    for (let x = 0; x < row.length; x++) {
+      if (row[x]) parts.push(`M${x + q} ${y + q}h1v1h-1z`);
+    }
+  }
+  return parts.join('');
 }

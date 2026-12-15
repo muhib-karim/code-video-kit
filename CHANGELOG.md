@@ -6,7 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Optional fat-LTO Rust/WASM acceleration crate (`rust/cvk-wasm`, `[profile.release]` with `opt-level = 3`, `lto = "fat"`, `codegen-units = 1`, `strip = "symbols"`) wired via `src/lib/wasmBridge.ts` with a 100%-parity pure-TypeScript fallback (`CVK_DISABLE_WASM=1`). Accelerates `encodeQR` (5.11x), `encodeQRSvgPath` (3.84x), `tokenize` (5.13x), `parseLineRanges` (10.44x), Myers `diffLines` (1.93x), `buildLinePath` (3.57x), and `racePositionsBatch` (7.32x).
+- `diffLines(before, after)` Myers O(ND) line diff helper, `encodeQRSvgPath(text, ecl, quiet)` direct QR SVG path encoder, `racePositionsBatch(series, times, swapEase)` multi-frame bar-race evaluator, and runtime backend inspection (`getAccelBackend`, `isWasmActive`, `refreshAccelBackend`, `initWasm`).
+- Dual-mode parity & audit regression test suite (`tests/rust-accel-parity.test.ts`) and reproducible parity benchmark (`benchmarks/bench_rust_accel.mjs`).
+
 ### Fixed
+
+- `readableOn`: now expands 3-digit `#rgb` hex shorthand identically to `withAlpha`, preventing white-on-white contrast failures on light shorthand accents (e.g. `#fff`). `withAlpha` clamps non-finite and out-of-range alpha values safely.
+- `niceMax`, `speedup`, `frameToKeyTime`, `ranksFor`, `racePositions`: guard `Infinity` and `NaN` inputs deterministically (NaN-safe sorting and loop-based max avoiding `Math.max(...spread)` stack overflows on large series).
+- Per-frame render allocations: memoized theme resolution, sample comparison (replacing per-frame `JSON.stringify` in `BarChartRace`), SVG geometry (`LineChartReveal`), word pagination (`WordCaptions`, `KaraokeCaption`), diff line stats (`CodeDiffReveal`), and highlight `Set` (`CodeLines`).
+- `gallery/gallery.js`: eliminated all `innerHTML` sinks (switching to `createElementNS` and `replaceChildren`) and added strict `safeComponentId` validation before constructing poster/media paths.
+- `vitest.config.ts`: migrated deprecated `esbuild` JSX option to `oxc` for Vitest 5 (zero config warnings).
 
 - Tokenizer (bash): a backslash line continuation no longer puts the next word in command position, and a double-quoted string may span a backslash-newline.
 - Tokenizer: an emoji or other astral character outside a string stays one token instead of two broken halves; identifiers accept non-ASCII letters; octal, BigInt-suffixed and Python complex literals are coloured as numbers.

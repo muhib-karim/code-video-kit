@@ -57,6 +57,7 @@ export * from './lib/ranges';
 export * from './lib/diff';
 export * from './lib/fileTree';
 export * from './lib/qr';
+export { getAccelBackend, initWasm, isWasmActive, refreshAccelBackend, type AccelBackend } from './lib/wasmBridge';
 
 // Registry of every component with composition settings
 export * from './registry';

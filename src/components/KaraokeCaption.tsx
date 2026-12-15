@@ -131,10 +131,10 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = resolveTheme(theme, accent);
+  const p = React.useMemo(() => resolveTheme(theme, accent), [theme, accent]);
   const t = frameToSec(frame, fps);
 
-  const pages = paginateWords(words, maxWordsPerLine);
+  const pages = React.useMemo(() => paginateWords(words, maxWordsPerLine), [words, maxWordsPerLine]);
   const pageIdx = activePageIndex(pages, t);
   const active = activeWordIndex(words, t);
   const page = pageIdx >= 0 ? pages[pageIdx] : undefined;

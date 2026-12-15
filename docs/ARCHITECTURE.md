@@ -7,7 +7,8 @@ code-video-kit is a TypeScript library of Remotion components for code and data 
 | Part | Path | Role |
 | --- | --- | --- |
 | Components | `src/components/` | One file per component (34 today). Each exports the React component, a zod props schema and a defaults object. |
-| Helpers | `src/lib/` | Pure, unit-tested logic used by the components: tokenizer (syntax highlighting), captions, bar race, charts, diff, file tree, QR, math and range helpers. |
+| Helpers | `src/lib/` | Pure, unit-tested logic used by the components: tokenizer (syntax highlighting), captions, bar race, charts, diff (Myers + unified parser), file tree, QR, math, range helpers, and `wasmBridge.ts` for optional Rust/WASM dispatch. |
+| Rust/WASM crate | `rust/cvk-wasm/` | Optional fat-LTO Rust/WASM accelerator (`cvk-wasm`) transparently loaded on Node when built; falls back identically to pure TypeScript when absent or when `CVK_DISABLE_WASM=1`. |
 | Shared UI | `src/internal/ui.tsx` | Small internal building blocks shared by components. |
 | Theme | `src/theme.ts` | Design tokens (colours, fonts, spacing) the components read. |
 | Registry | `src/registry.ts` | Lists every component with its schema, defaults, group and composition settings (size, fps, duration). |

@@ -7,7 +7,40 @@
  * with "\n", reproduces the input exactly.
  */
 
+import { getWasm } from './wasmBridge';
+
 export type Language = 'ts' | 'js' | 'py' | 'bash';
+
+const LANG_CODE: Record<Language, number> = { ts: 0, js: 1, py: 2, bash: 3 };
+const TOKEN_TYPES: readonly TokenType[] = [
+  'plain',
+  'keyword',
+  'string',
+  'comment',
+  'number',
+  'function',
+  'type',
+  'operator',
+  'punctuation',
+];
+const NEWLINE_SENTINEL = 0xffffffff;
+const TOK_SURROGATE_RE = /[\ud800-\udfff]/;
+
+function hasUnpairedSurrogate(s: string): boolean {
+  if (!TOK_SURROGATE_RE.test(s)) return false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (c >= 0xd800 && c <= 0xdbff) {
+      if (i + 1 >= s.length) return true;
+      const next = s.charCodeAt(i + 1);
+      if (next < 0xdc00 || next > 0xdfff) return true;
+      i++;
+    } else if (c >= 0xdc00 && c <= 0xdfff) {
+      return true;
+    }
+  }
+  return false;
+}
 
 export type TokenType =
   | 'plain'
@@ -162,6 +195,27 @@ function continuesLine(previous: readonly Token[], whitespace: string): boolean 
 
 /** Tokenizes `code` into lines of tokens. Always returns `code.split("\n").length` lines. */
 export function tokenize(code: string, language: Language = 'ts'): Token[][] {
+  const wasm = getWasm();
+  if (wasm && !hasUnpairedSurrogate(code)) {
+    const langCode = LANG_CODE[language] ?? 0;
+    const packed = wasm.tokenize_wasm(code, langCode);
+    const lines: Token[][] = [[]];
+    let cur = lines[0];
+    let i = 0;
+    const n = packed.length;
+    while (i < n) {
+      const tag = packed[i];
+      if (tag === NEWLINE_SENTINEL) {
+        cur = [];
+        lines.push(cur);
+        i += 1;
+      } else {
+        cur.push({ type: TOKEN_TYPES[tag], text: code.slice(packed[i + 1], packed[i + 2]) });
+        i += 3;
+      }
+    }
+    return lines;
+  }
   const rules = RULES[language] ?? RULES.ts;
   const state: ScanState = { expectCommand: true };
   const flat: Token[] = [];

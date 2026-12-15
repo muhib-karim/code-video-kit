@@ -12,3 +12,13 @@ gallery/registry.json
 gallery/render-times.json
 results/
 RELEASE_NOTES.md
+
+# Rust/WASM build artifacts (never commit compiled binaries)
+rust/**/target/
+rust/**/pkg/
+rust/**/pkg-*/
+*.wasm
+*.node
+*.so
+*.dylib
+*.dll

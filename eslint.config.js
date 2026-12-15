@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['dist/', 'out/', 'results/', '.remotion/', 'gallery/media/']),
+  globalIgnores(['dist/', 'out/', 'results/', '.remotion/', 'gallery/media/', 'rust/']),
   js.configs.recommended,
   tseslint.configs.recommended,
   {
@@ -17,7 +17,7 @@ export default defineConfig(
       'react-hooks/exhaustive-deps': 'error',
     },
   },
-  { files: ['scripts/**/*.mjs', '*.config.{js,ts}'], languageOptions: { globals: globals.node } },
+  { files: ['scripts/**/*.mjs', 'benchmarks/**/*.mjs', '*.config.{js,ts}'], languageOptions: { globals: globals.node } },
   {
     // The gallery script is plain ES5 syntax served as-is, so `catch (e)` keeps its binding.
     files: ['gallery/**/*.js'],

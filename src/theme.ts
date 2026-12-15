@@ -136,14 +136,17 @@ export function withAlpha(color: string, alpha: number): string {
   let hex = m[1];
   if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
   const n = parseInt(hex, 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+  const safeAlpha = Number.isFinite(alpha) ? Math.min(1, Math.max(0, alpha)) : 0;
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${safeAlpha})`;
 }
 
-/** Picks black or white text for a given hex background (WCAG relative luminance). */
+/** Picks black or white text for a given hex background (`#rgb` or `#rrggbb`, WCAG relative luminance). */
 export function readableOn(color: string): string {
-  const m = /^#([0-9a-f]{6})$/i.exec(color.trim());
+  const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color.trim());
   if (!m) return '#FFFFFF';
-  const n = parseInt(m[1], 16);
+  let hex = m[1];
+  if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
+  const n = parseInt(hex, 16);
   const channel = (v: number) => {
     const s = v / 255;
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);

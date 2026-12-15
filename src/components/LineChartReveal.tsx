@@ -127,7 +127,7 @@ export const LineChartReveal: React.FC<LineChartRevealProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const p = resolveTheme(theme, accent);
+  const p = React.useMemo(() => resolveTheme(theme, accent), [theme, accent]);
 
   const padX = 80;
   const showDirect = series.length <= MAX_DIRECT_LABELS;
@@ -142,40 +142,47 @@ export const LineChartReveal: React.FC<LineChartRevealProps> = ({
   const n = xLabels.length;
   const xStep = n > 1 ? plotW / (n - 1) : 0;
 
-  let rawMax = 0;
-  for (const s of series) {
-    for (const v of s.points.slice(0, n)) rawMax = Math.max(rawMax, v);
-  }
-  const yMax = niceMax(rawMax);
-  const yStep = yMax / 4;
-  const yDecimals = stepDecimals(yStep);
+  const { yMax, yStep, yDecimals, geo, labelYs } = React.useMemo(() => {
+    let rawMax = 0;
+    for (const s of series) {
+      const limit = Math.min(s.points.length, n);
+      for (let k = 0; k < limit; k++) {
+        if (s.points[k] > rawMax) rawMax = s.points[k];
+      }
+    }
+    const maxY = niceMax(rawMax);
+    const stepY = maxY / 4;
+    const decimalsY = stepDecimals(stepY);
+
+    const computedGeo = series.map((s, i) => {
+      const vals = s.points.slice(0, Math.max(2, n));
+      const pts = scalePoints(vals, (vals.length - 1) * xStep, plotH, 0, maxY).map((pt) => ({
+        x: pt.x + plotLeft,
+        y: pt.y + plotTop,
+      }));
+      const last = vals.length > 0 ? vals[vals.length - 1] : 0;
+      const end = pts.length > 0 ? pts[pts.length - 1] : { x: plotLeft, y: plotBottom };
+      return {
+        label: s.label,
+        color: s.color ?? seriesColor(p, i),
+        pts,
+        d: buildLinePath(pts),
+        len: pathLength(pts),
+        last,
+        end,
+      };
+    });
+
+    const ys = spreadLabels(
+      computedGeo.map((g) => g.end.y),
+      30,
+      plotTop,
+      plotBottom,
+    );
+    return { yMax: maxY, yStep: stepY, yDecimals: decimalsY, geo: computedGeo, labelYs: ys };
+  }, [series, n, xStep, plotH, plotLeft, plotTop, plotBottom, p]);
+
   const yToPx = (v: number) => plotTop + plotH - (v / yMax) * plotH;
-
-  const geo = series.map((s, i) => {
-    const vals = s.points.slice(0, Math.max(2, n));
-    const pts = scalePoints(vals, (vals.length - 1) * xStep, plotH, 0, yMax).map((pt) => ({
-      x: pt.x + plotLeft,
-      y: pt.y + plotTop,
-    }));
-    const last = vals.length > 0 ? vals[vals.length - 1] : 0;
-    const end = pts.length > 0 ? pts[pts.length - 1] : { x: plotLeft, y: plotBottom };
-    return {
-      label: s.label,
-      color: s.color ?? seriesColor(p, i),
-      pts,
-      d: buildLinePath(pts),
-      len: pathLength(pts),
-      last,
-      end,
-    };
-  });
-
-  const labelYs = spreadLabels(
-    geo.map((g) => g.end.y),
-    30,
-    plotTop,
-    plotBottom,
-  );
 
   const gridIn = interpolate(frame, [0, 15], [0, 1], CLAMP);
   const headerIn = spring({ frame, fps, config: { damping: 200 } });

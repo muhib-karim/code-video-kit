@@ -2,6 +2,8 @@
  * Highest line number a range may expand to. No snippet is this long, and the
  * cap keeps a mistyped spec ("1-20000000") from stalling or crashing a render.
  */
+import { getWasm } from './wasmBridge';
+
 const MAX_LINE = 100_000;
 
 /**
@@ -10,6 +12,13 @@ const MAX_LINE = 100_000;
  * ranges ("5-3") are normalised; lines above 100,000 are dropped.
  */
 export function parseLineRanges(spec: string): number[] {
+  const wasm = getWasm();
+  if (wasm) {
+    const raw = wasm.parse_line_ranges_wasm(spec);
+    const arr = new Array<number>(raw.length);
+    for (let i = 0; i < raw.length; i++) arr[i] = raw[i];
+    return arr;
+  }
   const out = new Set<number>();
   for (const raw of spec.split(',')) {
     const part = raw.trim();

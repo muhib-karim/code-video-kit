@@ -138,7 +138,7 @@ export const CodeLines: React.FC<CodeLinesProps> = ({
   highlighted,
 }) => {
   const lines = React.useMemo(() => tokenize(code, language), [code, language]);
-  const hl = new Set(highlighted ?? []);
+  const hl = React.useMemo(() => new Set(highlighted ?? []), [highlighted]);
   const lineHeight = Math.round(fontSize * 1.6);
   return (
     <div style={{ fontFamily: fonts.mono, fontSize, lineHeight: `${lineHeight}px`, whiteSpace: 'pre' }}>

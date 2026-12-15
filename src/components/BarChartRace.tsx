@@ -91,11 +91,17 @@ export const BarChartRace: React.FC<BarChartRaceProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const p = resolveTheme(theme, accent);
+  const p = React.useMemo(() => resolveTheme(theme, accent), [theme, accent]);
 
+  const maxKey = React.useMemo(() => {
+    let m = 0;
+    for (const s of series) {
+      if (s.values.length - 1 > m) m = s.values.length - 1;
+    }
+    return m;
+  }, [series]);
   const t = frameToKeyTime(Math.max(0, frame - INTRO_FRAMES), framesPerKeyframe);
   const rows = racePositions(series, t, easeInOutCubic);
-  const maxKey = Math.max(0, ...series.map((s) => s.values.length - 1));
   const tc = Math.min(Math.max(t, 0), maxKey);
 
   const enter = spring({ frame, fps, config: { damping: 200 }, durationInFrames: INTRO_FRAMES + 10 });
@@ -111,12 +117,31 @@ export const BarChartRace: React.FC<BarChartRaceProps> = ({
   const barX = padX + labelW;
   const valueRoom = 140;
   const maxBarW = Math.max(100, width - barX - padX - valueRoom);
-  const maxValue = Math.max(0, ...rows.map((r) => r.value));
-  const decimals = series.some((s) => s.values.some((v) => !Number.isInteger(v))) ? 1 : 0;
+  let maxValue = 0;
+  for (const r of rows) {
+    if (r.value > maxValue) maxValue = r.value;
+  }
+  const decimals = React.useMemo(
+    () => (series.some((s) => s.values.some((v) => !Number.isInteger(v))) ? 1 : 0),
+    [series],
+  );
 
   // Keyframe label time, clamped to the labels that exist.
   const labelT = Math.min(tc, Math.max(0, keyframeLabels.length - 1));
-  const isSample = JSON.stringify(series) === JSON.stringify(barChartRaceDefaults.series);
+  const isSample = React.useMemo(() => {
+    const def = barChartRaceDefaults.series;
+    if (series === def) return true;
+    if (series.length !== def.length) return false;
+    for (let i = 0; i < series.length; i++) {
+      const a = series[i];
+      const b = def[i];
+      if (a.label !== b.label || a.color !== b.color || a.values.length !== b.values.length) return false;
+      for (let j = 0; j < a.values.length; j++) {
+        if (a.values[j] !== b.values[j]) return false;
+      }
+    }
+    return true;
+  }, [series]);
 
   return (
     <Backdrop palette={p}>
