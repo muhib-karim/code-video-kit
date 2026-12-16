@@ -28,6 +28,10 @@
   <a href="https://github.com/muhib-karim/code-video-kit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/muhib-karim/code-video-kit/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://muhib-karim.github.io/code-video-kit/"><img alt="Gallery" src="https://github.com/muhib-karim/code-video-kit/actions/workflows/gallery.yml/badge.svg" /></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
+  <a href="https://github.com/muhib-karim/code-video-kit/releases"><img src="https://img.shields.io/github/downloads/muhib-karim/code-video-kit/total?style=for-the-badge&color=22C55E&label=Total%20Downloads" alt="Total Downloads"></a>
+  <a href="https://github.com/muhib-karim/code-video-kit/stargazers"><img src="https://img.shields.io/github/stars/muhib-karim/code-video-kit?style=for-the-badge&color=FBBF24&label=Stars" alt="GitHub Stars"></a>
+  <a href="https://github.com/muhib-karim/code-video-kit/network/members"><img src="https://img.shields.io/github/forks/muhib-karim/code-video-kit?style=for-the-badge&color=38BDF8&label=Forks" alt="GitHub Forks"></a>
+  <a href="https://buymeacoffee.com/muhib.karim"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=071222&labelColor=0B192E" alt="Buy Me a Coffee"></a>
 </p>
 
 <p align="center">
@@ -326,6 +330,17 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for how the pieces fit togeth
 
 Issues and pull requests are welcome. Run `npm run lint && npm run typecheck && npm test` (see [Development](#development)) before opening a pull request. Please keep each pull request focused and say how you tested it.
 
+
+## Support
+
+<p align="center">
+  If <strong>code-video-kit</strong> saves you time, consider supporting ongoing development:
+</p>
+<p align="center">
+  <a href="https://buymeacoffee.com/muhib.karim" target="_blank" rel="noopener noreferrer">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48">
+  </a>
+</p>
 ## License
 
 [MIT](./LICENSE) © 2026 Muhib Karim. If you use this in research or writing, see [`CITATION.cff`](./CITATION.cff).
