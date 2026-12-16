@@ -249,11 +249,16 @@
       });
       img.addEventListener('error', function () {
         img.remove();
+        media.setAttribute('data-no-media', 'true');
+        media.setAttribute('aria-disabled', 'true');
+        media.setAttribute('aria-label', c.title + ' preview renders in CI');
         media.insertBefore(el('span', { class: 'placeholder', text: 'Preview renders in CI' }), media.firstChild);
       });
       media.appendChild(img);
     } else {
-      media.appendChild(el('span', { class: 'placeholder', text: 'Preview renders in CI' }));
+      media.setAttribute('data-no-media', 'true');
+      media.setAttribute('aria-disabled', 'true');
+      media.insertBefore(el('span', { class: 'placeholder', text: 'Preview renders in CI' }), media.firstChild);
     }
     media.appendChild(
       el('span', { class: 'play', 'aria-hidden': 'true' }, [
@@ -263,12 +268,17 @@
     );
 
     media.addEventListener('click', function () {
+      if (media.getAttribute('data-no-media') === 'true') return;
       if (media.getAttribute('data-playing') === 'true') stop(media);
       else play(media);
     });
     if (canHover && !reduceMotion) {
-      media.addEventListener('pointerenter', function () { play(media); });
-      media.addEventListener('pointerleave', function () { stop(media); });
+      media.addEventListener('pointerenter', function () {
+        if (media.getAttribute('data-no-media') !== 'true') play(media);
+      });
+      media.addEventListener('pointerleave', function () {
+        if (media.getAttribute('data-no-media') !== 'true') stop(media);
+      });
     }
 
     var meta = el('p', { class: 'meta' }, [
@@ -283,7 +293,13 @@
 
     var usage = el('details', { class: 'usage' }, [
       el('summary', { text: 'Usage' }),
-      el('div', { class: 'snippet' }, [el('pre', {}, [el('code', { id: codeId, text: c.usage })]), copyBtn]),
+      el('div', { class: 'snippet' }, [
+        el('div', { class: 'snippet-bar' }, [
+          el('span', { class: 'snippet-lang', text: 'Remotion TSX' }),
+          copyBtn,
+        ]),
+        el('pre', {}, [el('code', { id: codeId, text: c.usage })]),
+      ]),
     ]);
 
     return el('article', { class: 'card', 'aria-labelledby': 'title-' + c.id }, [

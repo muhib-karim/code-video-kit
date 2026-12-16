@@ -6,6 +6,7 @@
     <title>code-video-kit — gallery</title>
     <meta name="description" content="Live gallery of code-video-kit: code-first Remotion components for launch videos, benchmark explainers and coding tutorials." />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0A0B0D" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 6 2 12l6 6M16 6l6 6-6 6' fill='none' stroke='%238f84ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="canonical" href="https://muhib-karim.github.io/code-video-kit/" />
     <meta property="og:type" content="website" />
@@ -30,31 +31,34 @@
     <header class="site-header">
       <div class="wrap header-row">
         <a class="wordmark" href="./" aria-label="code-video-kit home">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M8 6 2 12l6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span>code-video-kit</span>
         </a>
         <nav aria-label="Project links" class="header-links">
-          <a href="https://github.com/muhib-karim/code-video-kit">GitHub</a>
-          <a href="https://github.com/muhib-karim/code-video-kit/releases">Releases</a>
+          <a href="https://github.com/muhib-karim/code-video-kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/muhib-karim/code-video-kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://muhibkarim.me/" target="_blank" rel="noopener noreferrer">Author</a>
         </nav>
       </div>
     </header>
 
     <main>
       <section class="wrap hero" aria-labelledby="hero-title">
-        <p class="eyebrow">Remotion component library · MIT</p>
-        <h1 id="hero-title">Code-first video components for technical stories.</h1>
-        <p class="lead">
-          Titles, syntax-highlighted code, word-timed captions, benchmark charts and transitions.
-          Every component is typed, themeable and described by a zod schema, backed by pure helpers with optional fat-LTO Rust/WASM acceleration and a 100%-parity TypeScript fallback.
-        </p>
-        <div class="install">
-          <code id="install-cmd">npm i github:muhib-karim/code-video-kit</code>
-          <button type="button" class="btn-copy" data-copy-target="install-cmd">Copy</button>
+        <div class="hero-copy">
+          <p class="eyebrow">Remotion component library · MIT · 34 typed compositions</p>
+          <h1 id="hero-title">Code-first video components for technical stories.</h1>
+          <p class="lead">
+            Titles, syntax-highlighted code, word-timed captions, benchmark charts and transitions.
+            Every component is typed, themeable and described by a zod schema, backed by pure helpers with optional fat-LTO Rust/WASM acceleration and a 100%-parity TypeScript fallback.
+          </p>
+          <div class="install">
+            <code id="install-cmd">npm i github:muhib-karim/code-video-kit</code>
+            <button type="button" class="btn-copy" data-copy-target="install-cmd">Copy</button>
+          </div>
+          <p class="stats" id="stats" aria-live="polite"></p>
         </div>
-        <p class="stats" id="stats" aria-live="polite"></p>
       </section>
 
       <section class="wrap" aria-labelledby="components-title">
@@ -85,21 +89,18 @@
 
     <footer class="site-footer">
       <div class="wrap footer-row">
-        <span>code-video-kit · MIT License · © 2026 Muhib Karim</span>
-        <span id="measured"></span>
+        <div class="footer-meta">
+          <span>code-video-kit · MIT License · © 2026 <a href="https://muhibkarim.me/" target="_blank" rel="noopener noreferrer">Muhib Karim</a></span>
+          <span id="measured" class="measured-note"></span>
+        </div>
+        <nav class="footer-links" aria-label="Creator and support links">
+          <a href="https://muhibkarim.me/" target="_blank" rel="noopener noreferrer">muhibkarim.me</a>
+          <a href="https://github.com/muhib-karim/code-video-kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/muhib-karim/code-video-kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://buymeacoffee.com/muhib.karim" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+        </nav>
       </div>
-      <div class="wrap bmc-support-wrap"><a class="bmc-support-btn" href="https://buymeacoffee.com/muhib.karim" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Buy Me a Coffee</span></a></div>
-    <!-- REPO_BADGES_BAR:START -->
-<div class="repo-badges-bar" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:14px auto 8px;width:100%">
-  <a href="https://github.com/muhib-karim/code-video-kit/releases" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/downloads/muhib-karim/code-video-kit/total?style=for-the-badge&color=22C55E&label=Total%20Downloads" alt="Total Downloads" style="height:26px"></a>
-  <a href="https://github.com/muhib-karim/code-video-kit/releases/latest" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/v/release/muhib-karim/code-video-kit?style=for-the-badge&color=F6B13E&label=Release" alt="Latest Release" style="height:26px"></a>
-  <a href="https://github.com/muhib-karim/code-video-kit/stargazers" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/muhib-karim/code-video-kit?style=for-the-badge&color=FBBF24&label=Stars" alt="GitHub Stars" style="height:26px"></a>
-  <a href="https://github.com/muhib-karim/code-video-kit/network/members" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/forks/muhib-karim/code-video-kit?style=for-the-badge&color=38BDF8&label=Forks" alt="GitHub Forks" style="height:26px"></a>
-  <a href="https://github.com/muhib-karim/code-video-kit/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/license/muhib-karim/code-video-kit?style=for-the-badge&color=A78BFA&label=License" alt="License" style="height:26px"></a>
-  <a href="https://buymeacoffee.com/muhib.karim" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=071222&labelColor=0B192E" alt="Buy Me a Coffee" style="height:26px"></a>
-</div>
-<!-- REPO_BADGES_BAR:END -->
-</footer>
+    </footer>
 
     <div id="live" class="visually-hidden" aria-live="polite"></div>
     <script src="gallery.js" defer></script>
