@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@remotion/bundler": "4.0.548",
+    "@remotion/bundler": "4.0.550",
     "@remotion/cli": "4.0.549",
     "@remotion/renderer": "4.0.548",
     "@types/node": "26.6.12",
